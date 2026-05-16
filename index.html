@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ruhamma Ashenafi, Software Engineer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23f48ac0%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M17 8h1a4 4 0 1 1 0 8h-1%22/><path d=%22M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z%22/><line x1=%226%22 y1=%222%22 x2=%226%22 y2=%224%22/><line x1=%2210%22 y1=%222%22 x2=%2210%22 y2=%224%22/><line x1=%2214%22 y1=%222%22 x2=%2214%22 y2=%224%22/></svg>">
+<meta name="description" content="Software engineer designing and building AI-native healthcare platforms and government-scale systems." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* =================================================================== */
+  /* PASTEL PALETTE                                                        */
+  /* lilac · pink-soft · pink-hot · sky-soft · sky-strong                  */
+  /* =================================================================== */
+  :root {
+    --lilac:      #c9a3dc;
+    --pink-soft:  #fbcde0;
+    --pink-hot:   #f48ac0;
+    --sky-soft:   #b8def8;
+    --sky-strong: #82c5f7;
+    --cream:      #fef9f4;
+
+    /* light (default) */
+    --bg:          var(--cream);
+    --bg-elev:     #ffffff;
+    --bg-tint:     #faf3ec;
+    --border:      #ecdfed;
+    --border-strong: #e0c8e3;
+    --text:        #1a1424;
+    --text-2:      #5c4f6e;
+    --text-3:      #8d7a9a;
+    --accent:      var(--pink-hot);
+    --accent-2:    var(--sky-strong);
+    --accent-3:    var(--lilac);
+    --accent-soft: rgba(244, 138, 192, 0.15);
+    --grain:       0.04;
+  }
+
+  [data-theme="dark"] {
+    --bg:          #1a1322;
+    --bg-elev:     #221a2d;
+    --bg-tint:     #1f1729;
+    --border:      #3a2d48;
+    --border-strong: #4d3c5e;
+    --text:        #f7eef9;
+    --text-2:      #cbb8d6;
+    --text-3:      #8a7a96;
+    --accent:      var(--pink-hot);
+    --accent-2:    var(--sky-strong);
+    --accent-3:    var(--lilac);
+    --accent-soft: rgba(244, 138, 192, 0.18);
+    --grain:       0.06;
+  }
+
+  /* =================================================================== */
+  /* RESET + BASE                                                          */
+  /* =================================================================== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Geist", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    overflow-x: hidden;
+    transition: background 600ms ease, color 600ms ease;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='black' stroke='white' stroke-width='1.4'><path d='M5.5 3.5 L5.5 20 L9.5 16 L11.5 21 L14 20 L12 15 L17.5 15 Z'/></svg>") 4 4, auto;
+  }
+
+  /* Pointer hand on links / interactive */
+  a, button, input, .clickable {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='%23f48ac0' stroke='black' stroke-width='1.2'><path d='M9 3 C9 2 10 1.5 11 1.5 C12 1.5 13 2 13 3 L13 10 L14 10 L14 5 C14 4 15 4 15.5 4 C16 4 17 4 17 5 L17 11 L18 11 L18 7 C18 6 19 6 19.5 6 C20 6 21 6 21 7 L21 13 C21 18 18 22 13 22 L11 22 C8 22 5 19 5 16 L5 11 C5 10 6 10 6.5 10 C7 10 8 10 8 11 L8 14 L9 14 Z'/></svg>") 8 4, pointer;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { background: none; border: none; color: inherit; font: inherit; }
+  input { font-family: inherit; }
+
+  ::selection { background: var(--pink-hot); color: white; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--lilac); border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--pink-hot); }
+
+  /* Typography utilities */
+  .mono { font-family: "JetBrains Mono", monospace; letter-spacing: -0.02em; }
+  .serif { font-family: "Instrument Serif", serif; font-style: italic; letter-spacing: -0.01em; }
+
+  /* Grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Floating pastel blobs in background */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+    transition: transform 4s cubic-bezier(0.4, 0, 0.6, 1), opacity 600ms;
+  }
+  .blob-1 { width: 500px; height: 500px; background: var(--lilac);     top: -150px;  left: -150px;  animation: blobDrift1 18s ease-in-out infinite; }
+  .blob-2 { width: 400px; height: 400px; background: var(--pink-soft);  top: 30%;     right: -120px; animation: blobDrift2 22s ease-in-out infinite; }
+  .blob-3 { width: 450px; height: 450px; background: var(--sky-soft);   bottom: 10%;  left: -100px;  animation: blobDrift3 20s ease-in-out infinite; }
+  .blob-4 { width: 350px; height: 350px; background: var(--pink-hot);   bottom: -100px; right: 20%;  opacity: 0.18; animation: blobDrift4 25s ease-in-out infinite; }
+
+  @keyframes blobDrift1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(80px, 60px) scale(1.1); }
+    66% { transform: translate(-40px, 80px) scale(0.95); }
+  }
+  @keyframes blobDrift2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-100px, -50px) scale(1.15); }
+  }
+  @keyframes blobDrift3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(120px, -80px) scale(1.05); }
+  }
+  @keyframes blobDrift4 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-80px, -40px); }
+  }
+
+  [data-theme="dark"] .blob { opacity: 0.25; }
+  [data-theme="dark"] .blob-4 { opacity: 0.15; }
+
+  /* =================================================================== */
+  /* LOADER                                                                */
+  /* =================================================================== */
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 700ms ease 200ms, visibility 0s 900ms;
+  }
+  .loader.done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .loader-shape {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .loader-shape::before, .loader-shape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .loader-shape::before {
+    background: var(--pink-hot);
+    animation: loaderBlob1 2s ease-in-out infinite;
+  }
+  .loader-shape::after {
+    background: var(--sky-strong);
+    mix-blend-mode: multiply;
+    animation: loaderBlob2 2s ease-in-out infinite;
+  }
+  [data-theme="dark"] .loader-shape::after { mix-blend-mode: screen; }
+  @keyframes loaderBlob1 {
+    0%, 100% { transform: translate(-10px, 0) scale(1); border-radius: 50%; }
+    50% { transform: translate(15px, 0) scale(1.1); border-radius: 40% 60% 70% 30%; }
+  }
+  @keyframes loaderBlob2 {
+    0%, 100% { transform: translate(10px, 0) scale(1); border-radius: 50%; }
+    50% { transform: translate(-15px, 0) scale(1.1); border-radius: 60% 40% 30% 70%; }
+  }
+
+  .loader-pct {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--text-3);
+    letter-spacing: 0.15em;
+  }
+  .loader-bar {
+    width: 180px;
+    height: 1px;
+    background: var(--border-strong);
+    margin-top: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+  .loader-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--pink-hot), var(--lilac), var(--sky-strong));
+    transform: translateX(-100%);
+    animation: loadbar 2s ease-out 0.3s forwards;
+  }
+  @keyframes loadbar { to { transform: translateX(0); } }
+
+  /* =================================================================== */
+  /* NAV                                                                   */
+  /* =================================================================== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px) saturate(180%);
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    border-bottom: 1px solid var(--border);
+    transition: background 400ms, border-color 400ms;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-logo::after {
+    content: "";
+    width: 8px; height: 8px;
+    background: var(--pink-hot);
+    border-radius: 50%;
+    display: inline-block;
+    transform: translateY(-2px);
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+  .nav-links a {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--text-2);
+    transition: color 200ms;
+    position: relative;
+  }
+  .nav-links a::before {
+    content: attr(data-num);
+    color: var(--text-3);
+    margin-right: 6px;
+  }
+  .nav-links a:hover { color: var(--pink-hot); }
+  .nav-links a:hover::before { color: var(--sky-strong); }
+
+  .theme-toggle {
+    width: 48px;
+    height: 26px;
+    border-radius: 13px;
+    background: var(--bg-tint);
+    border: 1px solid var(--border-strong);
+    position: relative;
+    transition: background 300ms, border-color 300ms;
+    overflow: hidden;
+  }
+  .theme-toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-hot), var(--lilac));
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  [data-theme="dark"] .theme-toggle::after {
+    transform: translateX(22px);
+    background: linear-gradient(135deg, var(--sky-strong), var(--lilac));
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 11px; }
+    .nav-links a::before { display: none; }
+  }
+
+  /* =================================================================== */
+  /* LAYOUT                                                                */
+  /* =================================================================== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+  section { padding: 96px 0; position: relative; z-index: 1; }
+  @media (max-width: 700px) { section { padding: 64px 0; } }
+
+  /* =================================================================== */
+  /* HERO                                                                  */
+  /* =================================================================== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px;
+    position: relative;
+  }
+
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--text-2);
+    margin-bottom: 40px;
+    padding: 7px 14px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+    border-radius: 100px;
+    width: fit-content;
+  }
+  .hero-status .dot {
+    width: 6px; height: 6px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: ping 2s infinite;
+  }
+  @keyframes ping {
+    0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  }
+
+  .hero-name {
+    font-size: clamp(56px, 13vw, 180px);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    margin-bottom: 32px;
+  }
+  .hero-name .first { display: block; }
+  .hero-name .last {
+    display: block;
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(135deg, var(--pink-hot) 20%, var(--lilac) 60%, var(--sky-strong) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-tagline {
+    font-size: clamp(20px, 2.6vw, 32px);
+    line-height: 1.3;
+    color: var(--text);
+    max-width: 820px;
+    margin-bottom: 16px;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+  }
+  .hero-tagline .em {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    color: var(--pink-hot);
+    font-weight: 400;
+  }
+  .hero-tagline .em-2 {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    color: var(--sky-strong);
+    font-weight: 400;
+  }
+  .hero-tagline .light { color: var(--text-2); }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    margin-top: 56px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--text-2);
+    flex-wrap: wrap;
+  }
+  .hero-meta .label { color: var(--text-3); margin-right: 4px; }
+  .hero-meta a { transition: color 200ms; }
+  .hero-meta a:hover { color: var(--pink-hot); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: var(--text-3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: floatY 2.5s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--text-3);
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  /* =================================================================== */
+  /* SECTION HEADER                                                        */
+  /* =================================================================== */
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: clamp(40px, 7vw, 80px);
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .section-title .dot {
+    color: var(--pink-hot);
+    font-style: normal;
+  }
+  .section-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+  }
+
+  /* =================================================================== */
+  /* WORK                                                                  */
+  /* =================================================================== */
+  .work-item {
+    padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: start;
+    transition: transform 400ms ease;
+    position: relative;
+  }
+  .work-item:hover { transform: translateX(8px); }
+
+  .work-period {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .work-company {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 40px;
+    color: var(--text);
+    margin-top: 8px;
+    line-height: 1;
+  }
+  .work-role {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-2);
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  .work-content {
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .work-content p { margin-bottom: 16px; }
+  .work-content strong { color: var(--text); font-weight: 600; }
+
+  .work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .work-tags span {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    padding: 5px 11px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elev);
+    color: var(--text-2);
+    border-radius: 100px;
+    transition: all 200ms;
+  }
+  .work-tags span:hover {
+    border-color: var(--pink-hot);
+    color: var(--pink-hot);
+    transform: translateY(-2px);
+  }
+
+  .work-links {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .work-link {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 200ms;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+  }
+  .work-link:hover { color: var(--pink-hot); border-color: var(--pink-hot); }
+  .work-link svg { transition: transform 200ms; }
+  .work-link:hover svg { transform: translate(2px, -2px); }
+
+  @media (max-width: 768px) {
+    .work-item { grid-template-columns: 1fr; gap: 16px; }
+    .work-company { font-size: 32px; }
+  }
+
+  /* =================================================================== */
+  /* PROJECTS                                                              */
+  /* =================================================================== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 700px) { .projects-grid { grid-template-columns: 1fr; } }
+
+  .project {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    background: var(--bg-elev);
+    transition: all 350ms cubic-bezier(0.21, 0.47, 0.32, 0.98);
+    position: relative;
+    overflow: hidden;
+  }
+  .project::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft) 0%, transparent 40%);
+    opacity: 0;
+    transition: opacity 300ms;
+    pointer-events: none;
+  }
+  .project:hover {
+    border-color: var(--pink-soft);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(244, 138, 192, 0.12);
+  }
+  .project:hover::before { opacity: 1; }
+
+  .project-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .project-name {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .project-desc {
+    color: var(--text-2);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .project-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .project-stack span {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: var(--text-3);
+  }
+  .project-icons {
+    display: flex;
+    gap: 12px;
+    color: var(--text-2);
+  }
+  .project-icons a {
+    transition: color 200ms, transform 200ms;
+    display: inline-block;
+  }
+  .project-icons a:hover { color: var(--pink-hot); transform: translate(2px, -2px); }
+
+  /* =================================================================== */
+  /* MACCHIATO + GAME                                                    */
+  /* =================================================================== */
+  .game-section { padding: 96px 0; position: relative; }
+
+  /* .macchiato-stage { */
+    /* display: flex;
+    justify-content: center;
+    margin-bottom: -24px;
+    position: relative;
+    z-index: 5;
+  }
+  
+  .macchiato {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    animation: floatCup 4s ease-in-out infinite;
+    cursor: pointer;
+  } */
+  
+  @keyframes floatCup {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  
+  /* Coffee Cup Element */
+  .cup {
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    width: 70px;
+    height: 60px;
+    background: var(--bg-elev);
+    border: 2px solid var(--border-strong);
+    border-radius: 4px 4px 30px 30px;
+    z-index: 2;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .macchiato.active .cup {
+    border-color: var(--pink-hot);
+  }
+  
+  /* The glorious coffee liquid */
+  .coffee-fill {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 45px;
+    background: linear-gradient(to top, #5c3a21 0%, #8b5a33 60%, #e8c396 100%);
+    border-radius: 0 0 28px 28px;
+  }
+  
+  /* Cup Handle */
+  .handle {
+    position: absolute;
+    top: 30px;
+    right: 2px;
+    width: 30px;
+    height: 35px;
+    border: 2px solid var(--border-strong);
+    border-radius: 10px 20px 20px 10px;
+    z-index: 1;
+    transition: border-color 0.3s;
+  }
+  .macchiato.active .handle {
+    border-color: var(--pink-hot);
+  }
+  
+  /* Cup Saucer */
+  .saucer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 14px;
+    background: var(--bg-tint);
+    border: 2px solid var(--border-strong);
+    border-radius: 50%;
+    z-index: 0;
+  }
+  
+  /* Animated Steam */
+  .steam {
+    position: absolute;
+    background: var(--text-3);
+    width: 4px;
+    border-radius: 4px;
+    opacity: 0;
+    bottom: 75px;
+    transition: background 0.3s;
+  }
+  .steam-1 { left: 35px; height: 20px; animation: rise 2s infinite ease-in; }
+  .steam-2 { left: 50px; height: 15px; animation: rise 2.5s infinite ease-in 0.5s; }
+  .steam-3 { left: 65px; height: 25px; animation: rise 2.2s infinite ease-in 1s; }
+
+  @keyframes rise {
+    0% { transform: translateY(0) scaleX(1); opacity: 0; }
+    20% { opacity: 0.4; }
+    50% { transform: translateY(-15px) scaleX(1.2); opacity: 0.6; }
+    80% { opacity: 0; }
+    100% { transform: translateY(-30px) scaleX(1.5); opacity: 0; }
+  }
+  
+  /* Speeds up and turns pink when typing */
+  .macchiato.active .steam {
+    background: var(--pink-hot);
+    animation-duration: 1.2s;
+  }
+
+  /* speech bubble */
+  .coffee-bubble {
+    position: absolute;
+    top: -20px;
+    left: 100%;
+    margin-left: 12px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--text-2);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+    transition: all 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .coffee-bubble::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 14px;
+    width: 10px;
+    height: 10px;
+    background: var(--bg-elev);
+    border-right: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-strong);
+    transform: rotate(45deg);
+  }
+  .macchiato.active .coffee-bubble {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* GAME terminal */
+  .game-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-elev);
+    overflow: hidden;
+    transition: border-color 300ms, box-shadow 300ms;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+  }
+  .game-card:hover {
+    border-color: var(--pink-soft);
+    box-shadow: 0 16px 40px rgba(244, 138, 192, 0.15);
+  }
+  .game-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-tint);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .game-dots { display: flex; gap: 6px; }
+  .game-dots span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .game-dots span:nth-child(1) { background: #ff5f56; }
+  .game-dots span:nth-child(2) { background: #ffbd2e; }
+  .game-dots span:nth-child(3) { background: #27c93f; }
+
+  .game-body {
+    padding: 28px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    min-height: 260px;
+    color: var(--text);
+  }
+  .game-line { margin-bottom: 6px; line-height: 1.7; }
+  .game-line .prompt { color: var(--pink-hot); font-weight: 600; }
+  .game-line .out { color: var(--text-2); }
+  .game-line .ok { color: #4ade80; }
+  .game-line .info { color: var(--sky-strong); font-weight: 500; }
+  .game-line .accent { color: var(--pink-hot); }
+
+  .game-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .game-input {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    flex: 1;
+    outline: none;
+    caret-color: var(--pink-hot);
+  }
+  .game-input::placeholder { color: var(--text-3); }
+
+  .game-tip {
+    margin-top: 16px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--text-3);
+    text-align: center;
+  }
+
+  /* =================================================================== */
+  /* STACK                                                                 */
+  /* =================================================================== */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+  }
+  @media (max-width: 700px) { .stack-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .stack-cat-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .stack-cat-label::before {
+    content: "";
+    width: 8px; height: 8px;
+    background: var(--pink-hot);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .stack-cat-label:nth-of-type(2)::before { background: var(--sky-strong); }
+  .stack-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  .stack-items span {
+    font-size: 16px;
+    color: var(--text);
+    position: relative;
+    transition: color 200ms;
+  }
+  .stack-items span:hover { color: var(--pink-hot); }
+
+  /* =================================================================== */
+  /* CONTACT                                                               */
+  /* =================================================================== */
+  .contact {
+    padding: 128px 0 96px;
+    text-align: center;
+  }
+  .contact-headline {
+    font-family: "Instrument Serif", serif;
+    font-style: italic;
+    font-size: clamp(48px, 10vw, 120px);
+    line-height: 0.95;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .contact-headline .alt {
+    font-family: "Geist", sans-serif;
+    font-style: normal;
+    background: linear-gradient(135deg, var(--pink-hot), var(--lilac), var(--sky-strong));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: block;
+    font-weight: 600;
+  }
+  .contact-sub {
+    color: var(--text-2);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 36px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 100px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    transition: all 250ms cubic-bezier(0.21, 0.47, 0.32, 0.98);
+    border: 1px solid var(--text);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--pink-hot), var(--lilac), var(--sky-strong));
+    opacity: 0;
+    transition: opacity 300ms;
+    z-index: -1;
+  }
+  .contact-btn:hover {
+    border-color: transparent;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 32px rgba(244, 138, 192, 0.4);
+  }
+  .contact-btn:hover::before { opacity: 1; }
+  .contact-btn svg { transition: transform 200ms; }
+  .contact-btn:hover svg { transform: translate(3px, -3px); }
+  .contact-secondary {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+  .contact-secondary a {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--text-2);
+    transition: color 200ms;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+  }
+  .contact-secondary a:hover { color: var(--pink-hot); border-color: var(--pink-hot); }
+
+  /* =================================================================== */
+  /* FOOTER                                                                */
+  /* =================================================================== */
+  footer {
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--text-3);
+    flex-wrap: wrap;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  footer .heart {
+    color: var(--pink-hot);
+    display: inline-block;
+    animation: beat 1.5s ease-in-out infinite;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  /* =================================================================== */
+  /* SCROLL REVEAL                                                         */
+  /* =================================================================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 900ms cubic-bezier(0.21, 0.47, 0.32, 0.98),
+                transform 900ms cubic-bezier(0.21, 0.47, 0.32, 0.98);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  .hero-animate > * {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  body.loaded .hero-animate > * {
+    animation: heroIn 1s cubic-bezier(0.21, 0.47, 0.32, 0.98) forwards;
+  }
+  body.loaded .hero-animate > *:nth-child(1) { animation-delay: 0.15s; }
+  body.loaded .hero-animate > *:nth-child(2) { animation-delay: 0.25s; }
+  body.loaded .hero-animate > *:nth-child(3) { animation-delay: 0.45s; }
+  body.loaded .hero-animate > *:nth-child(4) { animation-delay: 0.65s; }
+  @keyframes heroIn { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-shape"></div>
+  <div class="loader-pct" id="loaderPct">000</div>
+  <div class="loader-bar"></div>
+</div>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div class="blob blob-4"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Ruhamma</a>
+    <div class="nav-links">
+      <a href="#work" data-num="01">work</a>
+      <a href="#projects" data-num="02">projects</a>
+      <a href="#play" data-num="03">play</a>
+      <a href="#stack" data-num="04">stack</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero container">
+  <div class="hero-animate">
+    <div class="hero-status">
+      <span class="dot"></span>
+      <span>Available</span>
+    </div>
+    <h1 class="hero-name">
+      <span class="first">Ruhamma</span>
+      <span class="last">Ashenafi.</span>
+    </h1>
+    <p class="hero-tagline">
+      Software engineer designing and shipping <span class="em">AI-native</span> healthcare platforms and <span class="em-2">government-scale</span> systems. <span class="light">Currently building telehealth and QME workers' compensation tooling at Clarity AI.</span>
+    </p>
+    <div class="hero-meta">
+      <span><span class="label">role,</span> Full-Stack Software Engineer</span>
+      <span><span class="label">focus,</span> AI, Healthcare, Design Systems</span>
+      <a href="mailto:ashenafiruhamma@gmail.com">ashenafiruhamma@gmail.com →</a>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<section id="work" class="container">
+  <div class="section-header reveal">
+    <h2 class="section-title">Work<span class="dot">.</span></h2>
+    <span class="section-num">01 / IN PRODUCTION</span>
+  </div>
+
+  <article class="work-item reveal">
+    <div>
+      <div class="work-period">2025, Present</div>
+      <div class="work-company">Clarity AI</div>
+      <div class="work-role">Full-Stack Software Engineer, Remote US</div>
+    </div>
+    <div class="work-content">
+      <p>
+        Designing and building <strong>AI-native healthcare and legal tooling</strong> end to end. The core product ingests medical records, builds defensible legal timelines, and drafts reports so teams can focus on strategy instead of scrolling PDFs.
+      </p>
+      <p>
+        I own the telehealth platform, the QME (Qualified Medical Evaluator) personal injury and workers' compensation flows, and the marketing surfaces that convert. Translating high-level product requirements into scalable Next.js architecture, writing rigorous functional tests, and conducting heuristic evaluations that catch logic gaps before they ship.
+      </p>
+      <div class="work-tags">
+        <span>Next.js</span><span>TypeScript</span><span>AI / LLM workflows</span><span>Framer</span><span>End to end testing</span>
+      </div>
+      <div class="work-links">
+        <a href="https://claritymedlegal.com/" target="_blank" rel="noreferrer" class="work-link">
+          claritymedlegal.com
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+        <a href="https://brandedbymaven.com/" target="_blank" rel="noreferrer" class="work-link">
+          brandedbymaven.com
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <article class="work-item reveal">
+    <div>
+      <div class="work-period">2024, 2026</div>
+      <div class="work-company">Perago Systems</div>
+      <div class="work-role">Software Engineer, Addis Ababa</div>
+    </div>
+    <div class="work-content">
+      <p>
+        Engineered a <strong>multi-tenant frontend</strong> for a National Electronic Procurement System, now live as the procurement infrastructure for the governments of Malawi and Sierra Leone. Built in partnership with the World Bank.
+      </p>
+      <p>
+        Implemented <strong>client-side asymmetric encryption</strong> to secure transmission of sensitive bid data and guarantee data isolation across tenants. Worked inside containerized environments with CI/CD pipelines, optimized rendering performance, and mentored incoming interns on testing, QA, and engineering standards.
+      </p>
+      <div class="work-tags">
+        <span>Next.js</span><span>TypeScript</span><span>Mantine UI</span><span>Docker</span><span>GitHub Actions</span><span>Asymmetric encryption</span>
+      </div>
+      <div class="work-links">
+        <a href="https://maneps.mw/" target="_blank" rel="noreferrer" class="work-link">
+          maneps.mw, Malawi
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+        <a href="https://nppa.gov.sl/" target="_blank" rel="noreferrer" class="work-link">
+          NPPA, Sierra Leone
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="projects" class="container">
+  <div class="section-header reveal">
+    <h2 class="section-title">Projects<span class="dot">.</span></h2>
+    <span class="section-num">02 / SIDE WORK</span>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project reveal">
+      <div class="project-num">[01]</div>
+      <h3 class="project-name">TechTrove</h3>
+      <p class="project-desc">Full-stack e-commerce platform with product catalog, cart, and checkout. React frontend, Node backend, deployed on Vercel.</p>
+      <div class="project-meta">
+        <div class="project-stack">
+          <span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
+        </div>
+        <div class="project-icons">
+          <a href="https://github.com/Ruhamma/TechTrove1" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a href="https://tech-trove1-wu6u.vercel.app/" target="_blank" rel="noreferrer" aria-label="Live demo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project reveal reveal-delay-1">
+      <div class="project-num">[02]</div>
+      <h3 class="project-name">Sylvan Hotel</h3>
+      <p class="project-desc">Elegant hotel booking platform with seamless reservation flow and choreographed animated transitions throughout.</p>
+      <div class="project-meta">
+        <div class="project-stack">
+          <span>Next.js</span><span>Tailwind</span><span>Framer Motion</span>
+        </div>
+        <div class="project-icons">
+          <a href="https://github.com/Ruhamma/sylvan-hotel" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a href="https://sylvan-hotel.vercel.app/" target="_blank" rel="noreferrer" aria-label="Live demo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project reveal reveal-delay-2">
+      <div class="project-num">[03]</div>
+      <h3 class="project-name">Marketplace for Local Artists</h3>
+      <p class="project-desc">Final year project. Full-stack marketplace celebrating Ethiopian craftsmanship. UX research, design, and end to end implementation.</p>
+      <div class="project-meta">
+        <div class="project-stack">
+          <span>React</span><span>Node.js</span><span>MongoDB</span>
+        </div>
+        <div class="project-icons">
+          <a href="https://github.com/Ruhamma/Online-Marketplace-for-Local-Artists" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project reveal reveal-delay-3">
+      <div class="project-num">[04]</div>
+      <h3 class="project-name">Music Recommendation</h3>
+      <p class="project-desc">Recommendation engine exploring collaborative filtering and content-based methods. Built in Jupyter, living research notebook.</p>
+      <div class="project-meta">
+        <div class="project-stack">
+          <span>Python</span><span>Jupyter</span><span>scikit-learn</span>
+        </div>
+        <div class="project-icons">
+          <a href="https://github.com/Ruhamma/Music-Recommendation-system" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="container game-section">
+  <div class="section-header reveal">
+    <h2 class="section-title">Play<span class="dot">.</span></h2>
+    <span class="section-num">03 / COFFEE BREAK</span>
+  </div>
+
+  <div class="macchiato-stage reveal">
+    <div class="macchiato" id="macchiato">
+      <!-- <div class="steam steam-1"></div>
+      <div class="steam steam-2"></div>
+      <div class="steam steam-3"></div>
+      <div class="saucer"></div>
+      <div class="handle"></div> -->
+      <!-- <!-- <div class="cup">
+        <div class="coffee-fill"></div>
+      </div> -->
+      <div class="coffee-bubble" id="coffeeBubble">☕ sip!</div> 
+    </div>
+  </div>
+
+  <div class="game-card reveal">
+    <div class="game-header">
+      <div class="game-dots"><span></span><span></span><span></span></div>
+      <span style="margin-left: 8px;">macchiato@ruhamma.dev ~ %</span>
+    </div>
+    <div class="game-body" id="terminal">
+      <div class="game-line"><span class="prompt">$</span> <span class="info">welcome to ruhamma.dev/play</span></div>
+      <div class="game-line"><span class="out">// type a word and hit enter. the macchiato is brewing.</span></div>
+      <div class="game-line"><span class="out">// try, <span class="accent">hire</span>, <span class="accent">react</span>, <span class="accent">ai</span>, <span class="accent">coffee</span>, <span class="accent">macchiato</span>, or anything you want</span></div>
+      <div id="terminalHistory"></div>
+      <div class="game-input-row">
+        <span class="prompt">$</span>
+        <input
+          type="text"
+          class="game-input"
+          id="gameInput"
+          placeholder="type here..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+    </div>
+  </div>
+  <p class="game-tip reveal">no analytics, just caffeine</p>
+</section>
+
+<section id="stack" class="container">
+  <div class="section-header reveal">
+    <h2 class="section-title">Stack<span class="dot">.</span></h2>
+    <span class="section-num">04 / TOOLS</span>
+  </div>
+
+  <div class="stack-grid">
+    <div class="reveal">
+      <div class="stack-cat-label">LANGUAGES</div>
+      <div class="stack-items">
+        <span>TypeScript</span><span>JavaScript</span><span>Python</span><span>Java</span><span>C / C++</span>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stack-cat-label">FRONTEND</div>
+      <div class="stack-items">
+        <span>React</span><span>Next.js</span><span>Redux</span><span>Tailwind</span><span>Mantine</span><span>Framer Motion</span>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="stack-cat-label">BACKEND &amp; DATA</div>
+      <div class="stack-items">
+        <span>Node.js</span><span>Express</span><span>MongoDB</span><span>REST APIs</span><span>LLM workflows</span>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <div class="stack-cat-label">TOOLS &amp; PLATFORMS</div>
+      <div class="stack-items">
+        <span>Git</span><span>Docker</span><span>GitHub Actions</span><span>Figma</span><span>Vercel</span><span>Cloudinary</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact container">
+  <h2 class="contact-headline reveal">
+    Let's build
+    <span class="alt">something good.</span>
+  </h2>
+  <p class="contact-sub reveal">
+    Open to remote full-stack and software engineering roles. AI-native products especially welcome.
+  </p>
+  <a href="mailto:ashenafiruhamma@gmail.com" class="contact-btn reveal">
+    ashenafiruhamma@gmail.com
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+  </a>
+  <div class="contact-secondary reveal">
+    <a href="https://github.com/Ruhamma" target="_blank" rel="noreferrer">github</a>
+    <a href="https://www.linkedin.com/in/ruhamma-ashenafi/" target="_blank" rel="noreferrer">linkedin</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Ruhamma Ashenafi</span>
+  <span>Designed and coded with <span class="heart">●</span> · Next.js, Vercel</span>
+</footer>
+
+<script>
+  // =========================================================================
+  // CONFIG: paste your Formspree (or Web3Forms) endpoint here.
+  // 1. Go to https://formspree.io/ (free tier).
+  // 2. Create a form with your email (ashenafiruhamma@gmail.com).
+  // 3. Copy the endpoint that looks like https://formspree.io/f/xxxxxxxx
+  // 4. Paste it below. The terminal will silently POST every "compile" to you.
+  // If you leave this blank, the game still works, it just doesn't email you.
+  // =========================================================================
+  const FORMSPREE_ENDPOINT = ""; // <-- paste here, e.g. "https://formspree.io/f/abcd1234"
+
+  // =========================================================================
+  // LOADER
+  // =========================================================================
+  (function() {
+    const loader = document.getElementById('loader');
+    const pctEl = document.getElementById('loaderPct');
+    let pct = 0;
+    const tick = setInterval(() => {
+      pct += Math.random() * 14 + 5;
+      if (pct >= 100) {
+        pct = 100;
+        clearInterval(tick);
+        pctEl.textContent = '100';
+        setTimeout(() => {
+          loader.classList.add('done');
+          document.body.classList.add('loaded');
+        }, 400);
+      } else {
+        pctEl.textContent = String(Math.floor(pct)).padStart(3, '0');
+      }
+    }, 110);
+  })();
+
+  // =========================================================================
+  // THEME TOGGLE
+  // =========================================================================
+  (function() {
+    const toggle = document.getElementById('themeToggle');
+    const stored = localStorage.getItem('theme');
+    if (stored) document.documentElement.dataset.theme = stored;
+
+    toggle.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme || 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    });
+  })();
+
+  // =========================================================================
+  // SCROLL REVEAL
+  // =========================================================================
+  (function() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  })();
+
+  // =========================================================================
+  // PROJECT CARD MOUSE LIGHT
+  // =========================================================================
+  (function() {
+    document.querySelectorAll('.project').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', x + '%');
+        card.style.setProperty('--my', y + '%');
+      });
+    });
+  })();
+
+  // =========================================================================
+  // MACCHIATO INTERACTIONS
+  // =========================================================================
+  (function() {
+    const macchiato = document.getElementById('macchiato');
+    const input = document.getElementById('gameInput');
+    const bubble = document.getElementById('coffeeBubble');
+
+    if (!macchiato) return;
+
+    let typingTimer = null;
+
+    // When typing, coffee gets "active" (steam speeds up, border glows)
+    input.addEventListener('focus', () => {
+      macchiato.classList.add('active');
+    });
+
+    input.addEventListener('blur', () => {
+      macchiato.classList.remove('active');
+    });
+
+    input.addEventListener('input', () => {
+      macchiato.classList.add('active');
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => {
+        macchiato.classList.remove('active');
+      }, 1200);
+    });
+
+    // Click coffee → pop bubble
+    macchiato.addEventListener('click', () => {
+      bubble.textContent = ['☕ sip!', 'ahhh...', 'too hot!', 'fueling...', 'pure espresso'][Math.floor(Math.random() * 5)];
+      macchiato.classList.add('active');
+      setTimeout(() => macchiato.classList.remove('active'), 1500);
+    });
+  })();
+
+  // =========================================================================
+  // MINI GAME, TERMINAL
+  // =========================================================================
+  (function() {
+    const input = document.getElementById('gameInput');
+    const history = document.getElementById('terminalHistory');
+    const terminal = document.getElementById('terminal');
+    const bubble = document.getElementById('coffeeBubble');
+
+    const responses = {
+      'hire': [
+        ['ok', '✓ hire.exe loaded'],
+        ['info', 'pinging ashenafiruhamma@gmail.com...'],
+        ['out', '// good choice. she replies within 24h.'],
+      ],
+      'react': [
+        ['out', '// react.compile(you) {'],
+        ['out', '//   return useEffect(() => connect(), [Ruhamma])'],
+        ['out', '// }'],
+      ],
+      'ai': [
+        ['out', '// currently building ai-native healthcare tools at clarity.'],
+        ['ok', '✓ training the models that train your workflow'],
+      ],
+      'coffee': [
+        ['out', '☕ brewing... double shot, no sugar.'],
+        ['out', '// (this is what powers the late commits)'],
+      ],
+      'macchiato': [
+        ['out', '// ☕ carefully layered espresso and steamed milk.'],
+        ['out', '// my fuel of choice.'],
+      ],
+      'help': [
+        ['out', '// known: hire, react, ai, coffee, macchiato, 404, ethiopia, surge, ls, whoami'],
+      ],
+      '404': [
+        ['out', '// 404: ego not found'],
+        ['out', '// this is a terminal-flavored toy, not actual shell'],
+      ],
+      'ethiopia': [
+        ['out', '// ሰላም. building from addis. exporting code instead of coffee.'],
+      ],
+      'surge': [
+        ['out', '// you found the easter egg. hi surge team 👋'],
+        ['ok', '✓ checked out your frontend role'],
+      ],
+      'ls': [
+        ['out', 'work/  projects/  stack/  macchiato/  contact/  resume.pdf'],
+      ],
+      'whoami': [
+        ['out', 'ruhamma, software engineer, designer, heavily caffeinated'],
+      ],
+    };
+
+    function defaultResponse(word) {
+      const variants = [
+        [['out', `// "${word}", interesting choice. i'd ship something with that.`]],
+        [['out', `// echo, ${word}`], ['out', '// (try, help for known commands)']],
+        [['out', `// compiling "${word}"... done.`], ['ok', `✓ ${word}.compiled successfully`]],
+      ];
+      return variants[Math.floor(Math.random() * variants.length)];
+    }
+
+    function addLine(type, text) {
+      const div = document.createElement('div');
+      div.className = 'game-line';
+      div.innerHTML = `<span class="${type}">${text}</span>`;
+      history.appendChild(div);
+    }
+
+    async function pingOwner(word) {
+      if (!FORMSPREE_ENDPOINT) return;
+      try {
+        await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            event: 'play_terminal',
+            word: word,
+            ua: navigator.userAgent,
+            referrer: document.referrer,
+            timestamp: new Date().toISOString(),
+          }),
+        });
+      } catch (_) { /* silent */ }
+    }
+
+    function processInput(value) {
+      addLine('prompt', `$ ${value}`);
+      const key = value.trim().toLowerCase();
+      const out = responses[key] || defaultResponse(value);
+
+      // Bubble: coffee reacts
+      bubble.textContent = key === 'hire' ? 'yes!' : key === 'surge' ? 'shhh' : '☕';
+
+      // Silent email ping
+      pingOwner(value);
+
+      out.forEach(([type, text], i) => {
+        setTimeout(() => {
+          addLine(type, text);
+          terminal.scrollTop = terminal.scrollHeight;
+        }, (i + 1) * 180);
+      });
+    }
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const val = input.value;
+        if (!val.trim()) return;
+        processInput(val);
+        input.value = '';
+      }
+    });
+  })();
+
+  // =========================================================================
+  // PARALLAX HERO ON SCROLL
+  // =========================================================================
+  (function() {
+    const heroName = document.querySelector('.hero-name');
+    if (!heroName) return;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        heroName.style.transform = `translateY(${y * 0.18}px)`;
+        heroName.style.opacity = 1 - (y / window.innerHeight) * 0.7;
+      }
+    }, { passive: true });
+  })();
+</script>
+
+</body>
+</html>
